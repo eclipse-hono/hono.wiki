@@ -2,9 +2,28 @@ The following sections contain options for Hono's overall system topologies. The
 
 # Direct Connection
 
-In this option clients connect directly to Hono (or any of its sub-components) using AMQP 1.0. Hono is responsible for managing the connections and implementing Hono's API.
+In this option clients (*Protocol Adapters* and *Solutions*) connect directly to Hono (or any of its sub-components) using AMQP 1.0. Hono is responsible for managing the connections and implementing Hono's API.
 
 ![Direct Connection](Connect_directly.png)
+
+Main advantages of this approach:
+* Full (programmatic) control over connection establishment (and in particular authorization). Hono can dynamically create AMQP sessions and links based on the client's identity and authorizations.
+* No additional (remote) communication between Hono and the AMQP protocol router necessary.
+
+Main drawbacks include:
+* Requires implementation of AMQP connection management. While we can use existing frameworks for this (e.g. Apache Qpid Proton), there will probably some aspects not covered by the framework used and implementing a spec correctly (even if AMQP 1.0 seems to be written well) is not that easy.
+
+### Connection via embedded Router
+
+This is just a variant of the previous option. In this case an *embedded router component* runs in the same process as Hono and is used for managing the AMQP 1.0 connections with clients.
+
+![Connect via embedded Router](Connect_via_embedded_Router.png)
+
+Main advantages include:
+* No need to implement connection management, depending on the router component's capabilities we might be able to leverage the router's Java API to control its behavior at runtime.
+
+Main drawbacks include:
+* Approach is limited to using a router component that can be run embedded in a Java process. Potential candidates include ActiveMQ, ActiveMQ Artemis, Qpid Java.
 
 # Connection via dedicated Router
 
@@ -12,9 +31,15 @@ In this option clients connect to a dedicated AMQP 1.0 router component which is
 
 ![Connect via dedicated Router](Connect_via_dedicated_Router.png)
 
+Main drawbacks include:
+* Less control over connection establishment and authorization. This may require the usage of a separate AMQP session for exchanging *flow control* messages in order to explicitly trigger the dynamic creation of client specific resources.
+
 # Connection via Message Broker
 
-This option is similar to the previous option with the main difference being that the routing of incoming messages from clients is not done by a dedicated (separate) router component but instead by the same (AMQP 1.0 based) MOM infrastructure that is used for implementing the northbound telemetry data channel and the southbound command & control endpoints representing the devices. Hono's main responsibility in this case is implementing the API.
+This option is similar to the *Connection via dedicated Router* option with the main difference being that the routing of incoming messages from clients is not done by a dedicated (separate) router component but instead by the same (AMQP 1.0 based) MOM infrastructure that is used for implementing the northbound telemetry data channel and the southbound command & control endpoints representing the devices. Hono's main responsibility in this case is implementing the API.
 
 ![Connect via Message Broker](Connect_via_MOM.png)
- 
+
+Main drawbacks include:
+* Requires usage of a MOM that supports AMQP 1.0 natively.
+
