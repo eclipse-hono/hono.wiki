@@ -2,13 +2,13 @@ The following sections contain options for Hono's overall system topologies. The
 
 # Direct Connection
 
-In this option clients (*Protocol Adapters* and *Solutions*) connect directly to Hono (or any of its sub-components) using AMQP 1.0. Hono is responsible for managing the connections and implementing Hono's API.
+In this option clients (*Protocol Adapters* and *Solutions*) connect directly to Hono (or any of its sub-components) using AMQP 1.0. Hono is responsible for managing the connections and implementing Hono's API. Hono employs dedicated messaging infrastructure for *buffering* the northbound telemetry data to be delivered to *Solutions* and for delivering southbound commands to devices connected via *Protocol Adapters*. It is important to note that one reason for using different messaging infrastructure for northbound and southbound traffic is that in IoT scenarios the telemetry data will most probably be orders of magnitude larger in volume and frequency than the command and control messages.
 
 ![Direct Connection](Connect_directly.png)
 
 Main advantages of this approach:
 * Full (programmatic) control over connection establishment (and in particular authorization). Hono can dynamically create AMQP sessions and links based on the client's identity and authorizations.
-* No additional (remote) communication between Hono and the AMQP protocol router necessary.
+* No additional (remote) communication between Hono and an AMQP protocol router necessary.
 
 Main drawbacks include:
 * Requires implementation of AMQP connection management. While we can use existing frameworks for this (e.g. Apache Qpid Proton), there will probably some aspects not covered by the framework used and implementing a spec correctly (even if AMQP 1.0 seems to be written well) is not that easy.
