@@ -44,11 +44,11 @@ The following table provides an overview of the properties a client needs to set
 | *command* | yes | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by device. |
 
 The body of the message MAY consist of a single AMQP *Data* section containing the telemetry data. The format and encoding of the data is indicated by the *command*. It
-is up to the device to interpret the incoming body by taking `command` into consideration.
+is up to the device to interpret the incoming body by taking `command` into a consideration.
 
 **Response**
 
-After execution of the control message on a device, device MUST sent a response message indicating the status of that execution.
+After execution of a control message on a device, device MUST sent a response message indicating a status of that execution.
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
