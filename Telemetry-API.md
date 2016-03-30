@@ -34,7 +34,7 @@ The following table provides an overview of the properties a client needs to set
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
-| *tenant-id* | no | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the teh device belongs to. |
+| *tenant-id* | no | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
 | *content-type* | yes | *properties* | *symbol* | MUST be set to *application/octet-stream* if content is to be considered *opaque* binary data. |
 | *sample-time* | no | *application-properties* | *timestamp* | MAY contain the point in time the data has been sampled by the device. |
 | *longitude* | no | *application-properties* | *float* | MAY contain the longitude of the position of the device that reported the data in the payload. If this property is set *latitude* MUST also be set. |
