@@ -39,7 +39,7 @@ The following table provides an overview of the properties a client needs to set
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
-| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the execution result response message. |
+| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the response message containing result of execution. |
 | *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
 | *tenant-id* | yes | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
 | *command* | no | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by device. |
@@ -69,7 +69,7 @@ The following table provides an overview of the properties a client needs to set
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
-| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the execution result response message. |
+| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the response message containing result of execution. |
 | *status* | yes | *application-properties* | UTF-8 *string* | MUST indicates the status of the execution. `0` for success. `1` for failure. |
 
 If a control message response contains some additional diagnostic information, the body of the message MUST consist of a single AMQP *Data* section containing a control 
