@@ -4,8 +4,8 @@ IF YOU THINK THAT THE SPEC SHOULD BE CHANGED OR CAN BE IMPROVED PLEASE DO NOT HE
 The *Command and Control* API is used by devices to receive control messages from Hono. Control message can be used to
 execute device action, like updating a configuration, installing a software component or activating actuator.
 
-A device can be connected to the Hono directly (using AMQP connection) or via protocol adapter (for example via MQTT,
-LWM2M, etc). Device can also poll Hono or protocol adapter periodically in order to command&control messages without
+A client can be a device connected to the Hono directly (using AMQP connection) or protocol adapter (for example via MQTT,
+LWM2M, etc). Device (or protocol adapter) can also poll Hono periodically in order to command&control messages without
 maintaining a constant connection to Hono infrastructure.
 
 The Command&Control API is defined by means of AMQP 1.0 message exchanges, i.e. a client needs to connect to Hono using an AMQP 1.0 client in 
