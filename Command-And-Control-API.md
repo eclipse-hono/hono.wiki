@@ -48,7 +48,7 @@ If a control message requires additional data to be properly executed, the body 
 message data. The format and encoding of the data is indicated by the *command*. It is up to the device to interpret the incoming body by taking `command` into 
 a consideration.
 
-## Sending control message execution feedback
+## Sending back control message execution result
 
 After execution of a control message on a device, device MUST sent a response message indicating a status of that execution.
 
@@ -73,7 +73,7 @@ The following table provides an overview of the properties a client needs to set
 | *status* | yes | *application-properties* | UTF-8 *string* | MUST indicates the status of the execution. `0` for success. `1` for failure. |
 
 If a control message response contains some additional diagnostic information, the body of the message MUST consist of a single AMQP *Data* section containing a control 
-message data. Returns descriptive message indicating what happened during the control message execution. Primarily used for monitoring and debugging purposes.
+message data. The body must be a descriptive message indicating what happened during the control message execution. It is primarily used for monitoring and debugging purposes.
 The format and encoding of the data MUST be indicated by the *content-type* and (optional) *content-encoding* properties of the message.
 
 # Northbound Operations
