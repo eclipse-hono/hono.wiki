@@ -42,7 +42,7 @@ The following table provides an overview of the properties a client needs to set
 | *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the response message containing result of execution. |
 | *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
 | *tenant-id* | yes | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
-| *command* | no | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by device. |
+| *command* | no | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by a device. |
 
 If a control message requires additional data to be properly executed, the body of the message MUST consist of a single AMQP *Data* section containing a control 
 message data. The format and encoding of the data is indicated by the *command*. It is up to the device to interpret the incoming body by taking `command` into 
