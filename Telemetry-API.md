@@ -15,11 +15,15 @@ The following operations can be used by *Devices* and/or *Protocol Adapters* to 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/upload`. The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
+2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/upload`. 
+
+The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
+
 | `snd-settle-mode` | `rcv-settle-mode` | Delivery semantics |
 | :--------------------- | :--------------------- | :----------------- |
 | *unsettled*, *mixed*   | *first*                | Hono will acknowledge and settle received messages spontaneously. Hono will accept any re-delivered messages. This corresponds to *AT LEAST ONCE* delivery. |
 | *settled*              | *first*                | Hono will acknowledge and settle received messages spontaneously. This is the fastest mode of delivery. This corresponds to *AT MOST ONCE* delivery. |
+
 All other combinations are not supported by Hono and result in a termination of the link. In particular, Hono does not support *EXACTLY ONCE* delivery semantics for telemetry data for performance reasons.
 
 **Message Flow**
@@ -57,11 +61,15 @@ Note that Hono does not return any *application layer* message back to the clien
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/upload/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for. The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will deliver messages to the according to the following table:
+2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/upload/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for.
+
+The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will deliver messages to the according to the following table:
+
 | `snd-settle-mode` | `rcv-settle-mode` | Delivery semantics |
 | :--------------------- | :--------------------- | :----------------- |
 | *unsettled*            | *first*                | Hono will re-send unsettled messages if the connection to the client is lost during delivery. This corresponds to *AT LEAST ONCE* delivery. The client must be prepared to handle duplicate message in this mode. |
 | *settled*              | *first*                | Hono will send messages *AT MOST ONCE*, regardless of whether the client has acknowledged reception of the message or not. This is the fastest mode of delivery. |
+
 All other combinations are not supported by Hono and result in a termination of the link.
 
 **Message Flow**
