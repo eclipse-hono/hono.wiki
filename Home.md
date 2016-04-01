@@ -25,3 +25,8 @@ The following diagram provides an overview of the use cases Hono supports.
 ### Access Management
 
 **TBD** use case description
+
+# Face-to-Face Meeting Berlin
+
+We will meet face-to-face on April 4th/5th 2016 in Berlin to discuss basic requirements and make first design decisions.
+You can find the [preliminary agenda here](20160404_Face2Face_berlin.md).
