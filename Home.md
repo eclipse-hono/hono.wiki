@@ -8,7 +8,7 @@ In particular we use it to illustrate some architectural ideas and concepts supp
 
 The following diagram provides an overview of the use cases Hono supports.
 
-![Use Case Overview](Use_Cases.png)
+![Use Case Overview](Hono_Use_Cases.png)
 
 ### Telemetry Data Processing
 
