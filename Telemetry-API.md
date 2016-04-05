@@ -57,20 +57,19 @@ Note that Hono does not return any *application layer* message back to the clien
 ### Receive Telemetry Data
 
 Hono delivers messages containing telemetry data reported by a particular device in the same order that they have been received in (using the *Upload Telemetry Data* operation defined above).
-  
+Hono MAY drop telemetry messages that it cannot deliver to any consumers. Reasons for this include that there are no consumers connected to Hono or the existing consumers are not able to process the messages from Hono fast enough.
+Hono supports multiple non-competing *Business Application* consumers of telemetry data for a given tenant. Hono allows each *Business Application* to have multiple competing consumers for telemetry data for a given tenant to share the load of processing the messages.
+
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
 2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for. If the client omits the `tenant-id` then a default tenant is assumed.
 
-The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will deliver messages to the according to the following table:
+Hono supports *AT MOST ONCE* delivery of messages only. A client therefore MUST use `settled` for the `snd-settle-mode` and `first` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in a termination of the link.
 
-| `snd-settle-mode` | `rcv-settle-mode` | Delivery semantics |
-| :--------------------- | :--------------------- | :----------------- |
-| *unsettled*            | *first*                | Hono will re-send unsettled messages if the connection to the client is lost during delivery. This corresponds to *AT LEAST ONCE* delivery. The client must be prepared to handle duplicate message in this mode. |
-| *settled*              | *first*                | Hono will send messages *AT MOST ONCE*, regardless of whether the client has acknowledged reception of the message or not. This is the fastest mode of delivery. |
+A client MAY indicate to Hono during link establishment that it wants to distribute the telemetry messages received for a given tenant among multiple consumers by including a link property `subscription-name` whose value is shared by all other consumers of the tenant. Hono ensures that messages from a given device are delivered to the same consumer. Note that this also means that load MAY not be evenly distributed among consumers.
 
-All other combinations are not supported by Hono and result in a termination of the link.
+In addition a client MAY include a boolean link property `ordering-required` with value `false` during link establishment in order to indicate to Hono that it does not require messages being delivered strictly in order per device but instead allows for messages being distributed evenly among the consumers. 
 
 **Message Flow**
 
@@ -79,5 +78,3 @@ All other combinations are not supported by Hono and result in a termination of 
 **Message Format**
 
 The format of the messages containing the telemetry data is the same as for the *Upload Telemetry Data* operation.
-
-*TODO* specify delivery states used to signal successful transmission of data.
