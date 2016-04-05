@@ -12,10 +12,10 @@ So, if you think that we should/could split up for certain topics and work in pa
 | 11:00       | What Problem is Hono supposed to solve? | Slides rom EclipseCon NA 2016 |
 | 11:30       | Adjust Agenda         |                         |
 | 12:00       | Lunch                 |                         |
-| 13:00       | Functional Scope (short/mid term, out-of-scope) | [Release Plan](Release_Plan.md) |
+| 13:00       | Functional Scope (short/mid term, out-of-scope) | [Release Plan](Release_Plan) |
 | 15:00       | Break                 |                         |
-| 15:15       | Timeline              | [Release Plan](Release_Plan.md) |
-| 15:45       | Security/Privacy Requirements & Domain Model | [Security](Security.md) |
+| 15:15       | Timeline              | [Release Plan](Release_Plan) |
+| 15:45       | Security/Privacy Requirements & Domain Model | [Security](Security) |
 | 17:15       | Break                 |                         |
 | 17:30       | Wrap-up Day 1 (bring GE up to date) |           |
 | 19:30       | Dinner                |                         |
@@ -24,15 +24,15 @@ So, if you think that we should/could split up for certain topics and work in pa
 
 | Time        | Topic                 | Link(s) to Results      |
 |-------------|-----------------------|-------------------------|
-| 09:00       | Telemetry API Review  | [Telemetry API](Telemetry-API.md) |
+| 09:00       | Telemetry API Review  | [Telemetry API](Telemetry-API) |
 | 10:30       | Break                 |                         |
-| 10:45       | Command & Control API Review  | [Command & Control API](Command-And-Control-API.md) |
+| 10:45       | Command & Control API Review  | [Command & Control API](Command-And-Control-API) |
 | 12:15       | Lunch                 |                         |
 | 13:15       | Group 1: Device Registration Requirements | Whiteboard |
 | 13:15       | Group 2: Access Management Requirements   | Whiteboard |
 | 14:00       | Presentation/Review of Results | Whiteboard              |
 | 14:45       | Break                 |                         |
-| 15:00       | Topology Options Discussion & Design Decision | [Topology Options](Topology-Options.md) |
+| 15:00       | Topology Options Discussion & Design Decision | [Topology Options](Topology-Options) |
 | 16:00       | Who focuses on what?  | Whiteboard              |
 | 16:30       | Wrap-up               |                         |
 | 17:00       | End                   |                         |
