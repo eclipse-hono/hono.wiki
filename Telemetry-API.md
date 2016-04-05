@@ -15,16 +15,16 @@ The following operations can be used by *Devices* and/or *Protocol Adapters* to 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/upload`. 
+2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant-id}`. If the target address contains a value for `tenant-id` then each message sent to Hono on this link MUST also contain the `tenant-id` application-property having the same value. If the target address doesn't contain a `tenant-id` then Hono will determine the tenant the device belongs to dynamically for each message sent.
 
 The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
 
 | `snd-settle-mode` | `rcv-settle-mode` | Delivery semantics |
 | :--------------------- | :--------------------- | :----------------- |
-| *unsettled*, *mixed*   | *first*                | Hono will acknowledge and settle received messages spontaneously. Hono will accept any re-delivered messages. This corresponds to *AT LEAST ONCE* delivery. |
+| *unsettled*, *mixed*   | *first*                | Hono will acknowledge and settle received messages spontaneously. Hono will accept any re-delivered messages. |
 | *settled*              | *first*                | Hono will acknowledge and settle received messages spontaneously. This is the fastest mode of delivery. This corresponds to *AT MOST ONCE* delivery. |
 
-All other combinations are not supported by Hono and result in a termination of the link. In particular, Hono does not support *EXACTLY ONCE* delivery semantics for telemetry data for performance reasons.
+All other combinations are not supported by Hono and result in a termination of the link. In particular, Hono does not support reliable transmission of telemetry data, i.e. messages containing telemetry data MAY be lost.
 
 **Message Flow**
 
@@ -36,12 +36,10 @@ The following table provides an overview of the properties a client needs to set
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
-| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
-| *tenant-id* | no | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the device belongs to. |
+| *to* | yes | *properties* | UTF-8 *string* | MUST be set to `telemetry/${device-id}` with `device-id` being the ID of the device the data in the payload has been reported by. The `device-id` used here MUST be the same as the value of the `device-id` application-property. |
 | *content-type* | yes | *properties* | *symbol* | MUST be set to *application/octet-stream* if content is to be considered *opaque* binary data. |
-| *sample-time* | no | *application-properties* | *timestamp* | MAY contain the point in time the data has been sampled by the device. |
-| *longitude* | no | *application-properties* | *float* | MAY contain the longitude of the position of the device that reported the data in the payload. If this property is set *latitude* MUST also be set. |
-| *latitude* | no | *application-properties* | *float* | MAY contain the latitude of the position of the device that reported the data in the payload. If this property is set *longitude* MUST also be set. |
+| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
+| *tenant-id* | no | *application-properties* | UTF-8 *string* | May be set by the client to indicate which tenant the device belongs to. If set then this property MUST have the same value as the `tenant-id` given in the target address during link-establishment. If not set then the `default` tenant is assumed. |
 
 The body of the message MUST consist of a single AMQP *Data* section containing the telemetry data. The format and encoding of the data MUST be indicated by the *content-type* and (optional) *content-encoding* properties of the message.
 
@@ -58,10 +56,12 @@ Note that Hono does not return any *application layer* message back to the clien
 
 ### Receive Telemetry Data
 
+Hono delivers messages containing telemetry data reported by a particular device in the same order that they have been received in (using the *Upload Telemetry Data* operation defined above).
+  
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/upload/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for.
+2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for. If the client omits the `tenant-id` then a default tenant is assumed.
 
 The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will deliver messages to the according to the following table:
 
