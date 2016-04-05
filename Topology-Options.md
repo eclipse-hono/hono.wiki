@@ -43,3 +43,30 @@ This option is similar to the *Connection via dedicated Router* option with the 
 Main drawbacks include:
 * Requires usage of a MOM that supports AMQP 1.0 natively.
 
+# Hybrid Connection Model
+
+This option is a hybrid between *Connection via dedicated Router* and *Direct Connection* and thus shares their respective advantages and drawbacks. 
+
+![Hybrid connection model](topology/hybrid/Hybrid_Connection_Model.png)
+
+### Telemetry Upload
+
+The following sequence diagram illustrates the flow of messages involved in a *Protocol Adapter* sending a telemetry data message downstream to a *Business Application*.
+
+![Upload Telemetry Data](topology/hybrid/Upload_Telemetry_Data.png)
+
+1. *Business Application* connects to *Dispatch Router* with user `BA` and password `psst`. *Dispatch Router* successfully verifies credentials.
+1. *Protocol Adapter* connects to *Telemetry Endpoint* with user `PA` and password `secret`.
+  1. *Endpoint* successfully verifies credentials using *Auth Service*.
+1. *Business Application* establishes link with *Dispatch Router* for receiving telemetry data for tenant `TENANT`. *Dispatch Router* successfully verifies that client is allowed to receive data for tenant `TENANT`.
+1. *Protocol Adapter* establishes link with *Telemetry Endpoint* for sending telemetry data for device `4711`.
+  1. *Endpoint* successfully verifies that client is allowed to publish data for device `4711` using *Auth Service*.
+1. *Protocol Adapter* sends temperature reading for device `4711`.
+  1. *Endpoint* determines tenant that device `4711` belongs to using *Device Registry*.
+  1. *Endpoint* sends temperature reading to *Dispatch Router* indicating the tenant and the device the data belongs to.
+1. *Dispatch Router* sends telemetry message to *Business Application*.
+
+### Command & Control
+
+**TBD**
+
