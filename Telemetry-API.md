@@ -28,7 +28,21 @@ All other combinations are not supported by Hono and result in a termination of 
 
 **Message Flow**
 
-*TODO* add sequence diagram
+The following sequence diagram illustrates the flow of messages involved in a *Protocol Adapter* uploading a telemetry data message to Hono.
+
+Note that the sequence diagram is based on the [Hybrid Connection Model](Topology-Options) topology option. 
+
+![Upload Telemetry Data](topology/hybrid/Upload_Telemetry_Data.png)
+
+1. *Telemetry Endpoint* connects to *Dispatch Router*. *Dispatch Router* successfully verifies credentials.
+1. *Protocol Adapter* connects to *Telemetry Endpoint*.
+  1. *Endpoint* successfully verifies credentials using *Auth Service*.
+1. *Protocol Adapter* establishes link with *Telemetry Endpoint* for sending telemetry data for tenant `TENANT`.
+  1. *Telemetry Endpoint* establishes link with *Dispatch Router* for sending telemetry data for tenant `TENANT`.
+1. *Protocol Adapter* sends temperature reading for device `4711`.
+  1. *Telemetry Endpoint* successfully verifies that client is allowed to publish data for device `4711` of tenant `TENANT` using *Auth Service*.
+    *Should the Telemetry Endpoint also check if device really belongs to tenant?*
+  1. *Telemetry Endpoint* sends temperature reading to *Dispatch Router*.
 
 **Message Format**
 
@@ -73,7 +87,15 @@ In addition a client MAY include a boolean link property `ordering-required` wit
 
 **Message Flow**
 
-*TODO* add sequence diagram
+The following sequence diagram illustrates the flow of messages involved in a *Business Application* receiving a telemetry data message from Hono.
+
+Note that the sequence diagram is based on the [Hybrid Connection Model](Topology-Options) topology option. 
+
+![Receive Telemetry Data](topology/hybrid/Receive_Telemetry_Data.png)
+
+1. *Business Application* connects to *Dispatch Router*. *Dispatch Router* successfully verifies credentials.
+1. *Business Application* establishes link with *Dispatch Router* for receiving telemetry data for tenant `TENANT`. *Dispatch Router* successfully verifies that client is allowed to receive data for tenant `TENANT` (How?).
+1. *Dispatch Router* delivers telemetry message to *Business Application*. **Note** The *Business Application* can only receive telemetry messages that have been uploaded to Hono  *after* the *Business Application* has established the link with the *Dispatch Router* because telemetry messages are not stored-and-forwarded.
 
 **Message Format**
 
