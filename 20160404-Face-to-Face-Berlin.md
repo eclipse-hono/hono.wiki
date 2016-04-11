@@ -9,12 +9,12 @@ So, if you think that we should/could split up for certain topics and work in pa
 | Time        | Topic                 | Link to Results         |
 |-------------|-----------------------|-------------------------|
 | 10:30       | Welcome               |                         |
-| 11:00       | What Problem is Hono supposed to solve? | Slides rom EclipseCon NA 2016 |
+| 11:00       | What Problem is Hono supposed to solve? | Slides from EclipseCon NA 2016 |
 | 11:30       | Adjust Agenda         |                         |
 | 12:00       | Lunch                 |                         |
-| 13:00       | Functional Scope (short/mid term, out-of-scope) | [Release Plan](Release_Plan) |
+| 13:00       | Functional Scope (short/mid term, out-of-scope) | [Release Plan](Release-Plan) |
 | 15:00       | Break                 |                         |
-| 15:15       | Timeline              | [Release Plan](Release_Plan) |
+| 15:15       | Timeline              | [Release Plan](Release-Plan) |
 | 15:45       | Security/Privacy Requirements & Domain Model | [Security](Security) |
 | 17:15       | Break                 |                         |
 | 17:30       | Wrap-up Day 1 (bring GE up to date) |           |
