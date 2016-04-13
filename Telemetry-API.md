@@ -53,8 +53,8 @@ The following table provides an overview of the properties a client needs to set
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *to* | yes | *properties* | UTF-8 *string* | MUST be set to `telemetry/${device-id}` with `device-id` being the ID of the device the data in the payload has been reported by. The `device-id` used here MUST be the same as the value of the `device-id` application-property. |
 | *content-type* | yes | *properties* | *symbol* | MUST be set to *application/octet-stream* if content is to be considered *opaque* binary data. |
-| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
-| *tenant-id* | no | *application-properties* | UTF-8 *string* | May be set by the client to indicate which tenant the device belongs to. If set then this property MUST have the same value as the `tenant-id` given in the target address during link-establishment. If not set then the `default` tenant is assumed. |
+| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. The value of this property MUST be the same as the `${device-id}` part of the *to* field value. |
+| *tenant-id* | no | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the device belongs to. If set then this property MUST have the same value as the `tenant-id` given in the target address during link-establishment. If not set then the value is determined from the `tenant-id` given in the target address during link-establishment. **Open issue**: this property seems to be obsolete because we can *always* determine it from the link address. |
 
 The body of the message MUST consist of a single AMQP *Data* section containing the telemetry data. The format and encoding of the data MUST be indicated by the *content-type* and (optional) *content-encoding* properties of the message.
 
