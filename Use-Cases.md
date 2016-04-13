@@ -4,7 +4,9 @@ The following diagram provides an overview of the use cases Hono supports.
 
 ### Telemetry Data Processing
 
-This use case describes how *Devices* can upload telemetry data to Hono. Devices can be connected to Hono via a *Protocol Adapter* or directly using AMQP 1.0. Downstream consumers like *Business Applications* can *subscribe* to (and receive) telemetry data published by devices belonging to a particular tenant.
+This use case describes how *Devices* can upload telemetry data to Hono. Devices can be connected to Hono via a *Protocol Adapter* or directly using AMQP 1.0.
+
+Downstream consumers like *Business Applications* can *subscribe* to (and receive) telemetry data published by devices belonging to a particular tenant.
 
 ### Command & Control
 
