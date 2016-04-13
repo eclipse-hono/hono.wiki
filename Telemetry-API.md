@@ -80,9 +80,9 @@ Hono supports multiple non-competing *Business Application* consumers of telemet
 1. Client has established an AMQP connection with Hono.
 2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for. If the client omits the `tenant-id` then a default tenant is assumed.
 
-Hono supports *AT MOST ONCE* delivery of messages only. A client therefore MUST use `settled` for the `snd-settle-mode` and `first` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in a termination of the link.
+Hono supports *AT MOST ONCE* delivery of messages only. A client therefore MUST use `settled` for the `snd-settle-mode` and `first` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in the termination of the link.
 
-A client MAY indicate to Hono during link establishment that it wants to distribute the telemetry messages received for a given tenant among multiple consumers by including a link property `subscription-name` whose value is shared by all other consumers of the tenant. Hono ensures that messages from a given device are delivered to the same consumer. Note that this also means that load MAY not be evenly distributed among consumers.
+A client MAY indicate to Hono during link establishment that it wants to distribute the telemetry messages received for a given tenant among multiple consumers by including a link property `subscription-name` whose value is shared by all other consumers of the tenant. Hono ensures that messages from a given device are delivered to the same consumer. Note that this also means that telemetry messages MAY not be evenly distributed among consumers, e.g. when only a single device sends data.
 
 In addition a client MAY include a boolean link property `ordering-required` with value `false` during link establishment in order to indicate to Hono that it does not require messages being delivered strictly in order per device but instead allows for messages being distributed evenly among the consumers. 
 
@@ -96,7 +96,9 @@ Note that the sequence diagram is based on the [Hybrid Connection Model](Topolog
 
 1. *Business Application* connects to *Dispatch Router*. *Dispatch Router* successfully verifies credentials.
 1. *Business Application* establishes link with *Dispatch Router* for receiving telemetry data for tenant `TENANT`. *Dispatch Router* successfully verifies that client is allowed to receive data for tenant `TENANT` (How?).
-1. *Dispatch Router* delivers telemetry message to *Business Application*. **Note** The *Business Application* can only receive telemetry messages that have been uploaded to Hono  *after* the *Business Application* has established the link with the *Dispatch Router* because telemetry messages are not stored-and-forwarded.
+1. *Dispatch Router* delivers telemetry message to *Business Application*.
+
+   **Note** The *Business Application* can only receive telemetry messages that have been uploaded to Hono *after* the *Business Application* has established the link with the *Dispatch Router* because telemetry messages are not *durable*, i.e. they are not stored and forwarded.
 
 **Message Format**
 
