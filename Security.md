@@ -11,4 +11,4 @@ In particular Hono provides
 * a high-priority message consumption endpoint *per tenant*
 * a management endpoint *per tenant*
 
-Access to all of these resources is constrained to authorized clients only, e.g. a device can only publish telemetry data to 
+Access to all of these resources is constrained to authorized clients only, e.g. a device can only publish telemetry data to the device's telemetry ingestion endpoint but not to endpoints for other devices. Analogously, a business application is authenticates to Hono as a subject belonging to a particular tenant and can then only consume telemetry data sent by devices belonging to that tenant.
