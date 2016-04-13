@@ -1,6 +1,6 @@
 # Resource Model
 
-Hono exposes several resource endpoints via its external API that a subject to authorization.
+Hono exposes several resource endpoints via its external API that are subject to authorization.
 In particular Hono provides
 
 * a telemetry ingestion endpoint *per device*
