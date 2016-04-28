@@ -4,18 +4,20 @@ IF YOU THINK THAT THE SPEC SHOULD BE CHANGED OR CAN BE IMPROVED PLEASE DO NOT HE
 The *Telemetry* API is used by *Devices* to send data downstream.
 *Business Applications* and other consumers use the API to receive data published by devices belonging to a particular tenant.
 
-The Telemetry API is defined by means of AMQP 1.0 message exchanges, i.e. a client needs to connect to Hono using an AMQP 1.0 client in order to invoke operations of the API as described in the following sections.
+The Telemetry API is defined by means of AMQP 1.0 message exchanges, i.e. a client needs to connect to Hono using AMQP 1.0 in order to invoke operations of the API as described in the following sections. Throughout the remainder of this page we will simply use *AMQP* when referring to AMQP 1.0.
 
 # Southbound Operations
 
-The following operations can be used by *Devices* and/or *Protocol Adapters* to which the devices are connected to publish telemetry data for consumption by downstream consumers like *Business Applications*.
+The following operations can be used by *Devices* and/or *Protocol Adapters* (to which the devices are connected) to publish telemetry data for consumption by downstream consumers like *Business Applications*.
+
+Both *Devices* as well as *Protocol Adapters* will be referred to as *clients* in the remainder of this section.
 
 ### Upload Telemetry Data
 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant-id}`. If the target address contains a value for `tenant-id` then each message sent to Hono on this link MUST also contain the `tenant-id` application-property having the same value. If the target address doesn't contain a `tenant-id` then Hono will determine the tenant the device belongs to dynamically for each message sent.
+2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant-id}` where `tenant-id` is the ID of the tenant that the client wants to upload telemetry data for. Each message sent via the link MUST have an address matching the link's target address. 
 
 The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
 
@@ -24,7 +26,7 @@ The client indicates its preferred message delivery mode by means of the `snd-se
 | *unsettled*, *mixed*   | *first*                | Hono will acknowledge and settle received messages spontaneously. Hono will accept any re-delivered messages. |
 | *settled*              | *first*                | Hono will acknowledge and settle received messages spontaneously. This is the fastest mode of delivery. This corresponds to *AT MOST ONCE* delivery. |
 
-All other combinations are not supported by Hono and result in a termination of the link. In particular, Hono does not support reliable transmission of telemetry data, i.e. messages containing telemetry data MAY be lost.
+All other combinations are not supported by Hono and result in a termination of the link. In particular, Hono does **not** support reliable transmission of telemetry data, i.e. messages containing telemetry data MAY be lost.
 
 **Message Flow**
 
@@ -51,22 +53,17 @@ The following table provides an overview of the properties a client needs to set
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
-| *to* | yes | *properties* | UTF-8 *string* | MUST be set to `telemetry/${device-id}` with `device-id` being the ID of the device the data in the payload has been reported by. The `device-id` used here MUST be the same as the value of the `device-id` application-property. |
-| *content-type* | yes | *properties* | *symbol* | MUST be set to *application/octet-stream* if content is to be considered *opaque* binary data. |
-| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. The value of this property MUST be the same as the `${device-id}` part of the *to* field value. |
-| *tenant-id* | no | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the device belongs to. If set then this property MUST have the same value as the `tenant-id` given in the target address during link-establishment. If not set then the value is determined from the `tenant-id` given in the target address during link-establishment. **Open issue**: this property seems to be obsolete because we can *always* determine it from the link address. |
+| *to* | yes | *properties* | UTF-8 *string* | MUST be set to `telemetry/${tenant-id}/${device-id}` with `device-id` being the ID of the device the data in the payload has been reported by and `tenant-id` being the ID of the tenant that the device belongs to. The `tenant-id` MUST match the value of the `tenant-id` used in the target address during link establishment, otherwise Hono terminates the link with the client. |
+| *content-type* | yes | *properties* | *symbol* | SHOULD be set to *application/octet-stream* if the message payload is to be considered *opaque* binary data. In most cases though, the client should be able to set a more specific content type indicating the type and characteristics of the data contained in the payload, e.g. `text/plan; charset="utf-8"` for a text message or `application/json` etc. |
 
 The body of the message MUST consist of a single AMQP *Data* section containing the telemetry data. The format and encoding of the data MUST be indicated by the *content-type* and (optional) *content-encoding* properties of the message.
 
 Any additional properties set by the client in either the *properties* or *application-properties* sections are preserved by Hono, i.e. these properties will also be contained in the message delivered to consumers.
  
-Note that Hono does not return any *application layer* message back to the client in order to signal the outcome of the operation. Instead, AMQP message delivery states are used for that purpose as follows:
+Note that Hono does not return any *application layer* message back to the client in order to signal the outcome of the operation. Instead, Hono signals reception of the message by means of the AMQP `ACCEPTED` delivery state.
 
-| Delivery State | Description |
-| :------------- | :---------- |
-| *ACCEPTED*     | Indicates that Hono has successfully received and processed the message. |
-| *REJECTED*     | Indicates that Hono has received the message but was not able to process it. The *error* field contains information regarding the reason why. Clients should not try to re-send the message using the same message properties in this case. |
- 
+Whenever a client sends a telemetry message that cannot be processed, e.g. because it does not conform to the message format defined above, Hono terminates the link with the client in order to prevent further processing of such messages being re-sent by the client.
+
 # Northbound Operations
 
 ### Receive Telemetry Data
@@ -78,7 +75,7 @@ Hono supports multiple non-competing *Business Application* consumers of telemet
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `${tenantId}` represents the ID of the tenant the client wants to retrieve telemetry data for. If the client omits the `tenant-id` then a default tenant is assumed.
+2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `tenantId` represents the ID of the tenant the client wants to retrieve telemetry data for.
 
 Hono supports *AT MOST ONCE* delivery of messages only. A client therefore MUST use `settled` for the `snd-settle-mode` and `first` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in the termination of the link.
 

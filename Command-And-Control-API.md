@@ -1,33 +1,26 @@
 **NB**: THIS IS A FIRST DRAFT VERSION OF THE API SPEC AND THUS STILL SUBJECT TO DISCUSSION.
 IF YOU THINK THAT THE SPEC SHOULD BE CHANGED OR CAN BE IMPROVED PLEASE DO NOT HESITATE TO OPEN AN ISSUE OR DROP US A LINE ON THE MAILING LIST.
 
-The *Command and Control* API is used by devices to receive control messages from Hono. Control message can be used to
-execute device action, like updating a configuration, installing a software component or activating actuator.
+The *Command and Control* API is used by *Business Applications* to send commands to devices connected to Hono. Control messages can be used to
+execute operations on devices, e.g. updating a configuration property, installing a software component or activating an actuator.
 
-A client can be a device connected to the Hono directly (using AMQP connection) or protocol adapter (for example via MQTT,
-LWM2M, etc). Device (or protocol adapter) can also poll Hono periodically in order to command&control messages without
+A client can be a device connected to Hono directly (using an AMQP connection) or via a *Protocol Adapter* (for example via MQTT,
+LWM2M, etc). Devices and *Protocol Adapters* can also poll Hono periodically in order check for new command & control messages without
 maintaining a constant connection to Hono infrastructure.
 
-The Command&Control API is defined by means of AMQP 1.0 message exchanges, i.e. a client needs to connect to Hono using an AMQP 1.0 client in 
+The Command & Control API is defined by means of AMQP 1.0 message exchanges, i.e. a client needs to connect to Hono using an AMQP 1.0 client in 
 order to invoke operations of the API as described in the following sections.
-
-# Use Cases
-
-The following diagram provides an overview of the command&control related use cases Hono supports.
-
-**TODO** add use case diagram
 
 # Southbound Operations
 
-The following operations can be used by *Protocol Adapters* to receive command&control messages sent from the Hono.
+The following operations can be used by *Devices* and/or *Protocol Adapters* to receive command & control messages sent by *Business Applications*.
 
-## Receiving control message
+## Receive Control Message
 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using target address `control/deviceId`. Where `deviceId` is an ID of the
-device to receive the control message.
+2. Client has established an AMQP link in role *receiver* with Hono using target address `control/${tenantId}/${deviceId}`. Where `${deviceId}` is the ID of the device to receive control messages for and `${tenantId}` is the ID of the tenant the device belongs to.
 
 **Message Flow**
 
@@ -85,8 +78,7 @@ The format and encoding of the data MUST be indicated by the *content-type* and 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `control/tenantId/deviceId` where `deviceId` represents a target device and `tenantId` 
-represents the ID of the tenant the client.
+2. Client has established an AMQP link in role *sender* with Hono using target address `control/${tenantId}/${deviceId}` where `${deviceId}` is the ID of the device the message should be sent to and `${tenantId}` is the ID of the tenant the device belongs to.
 
 **Message Flow**
 
