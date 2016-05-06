@@ -1,6 +1,20 @@
 The following sections contain options for Hono's overall system topologies. The options mainly differ in the approach taken for connecting clients to Hono and how existing MOM infrastructure is used.
 
-# Direct Connection
+# Hybrid Connection Model
+
+This option is a hybrid between *Connection via dedicated Router* and *Direct Connection* and thus shares their respective advantages and drawbacks.
+
+This is the model currently preferred by us.
+
+![Hybrid connection model](topology/hybrid/Hybrid_Connection_Model.png)
+
+One of the main advantages of this approach compared with the *Direct Connection* approach is that uploaded telemetry messages are forwarded to consumers using *direct messaging* using a *Qpid Dispatch Router* instead of storing and forwarding the messages.
+
+# Other topologies under consideration
+
+While currently Hono team leans towards using *Hybrid Connection Model* as THE supported topology for Hono, we also take the following topology alternatives into considerations: 
+
+## Direct Connection
 
 In this option clients (*Protocol Adapters* and *Solutions*) connect directly to Hono (or any of its sub-components) using AMQP 1.0. Hono is responsible for managing the connections and implementing Hono's API. Hono employs dedicated messaging infrastructure for *buffering* the northbound telemetry data to be delivered to *Solutions* and for delivering southbound commands to devices connected via *Protocol Adapters*. It is important to note that one reason for using different messaging infrastructure for northbound and southbound traffic is that in IoT scenarios the telemetry data will most probably be orders of magnitude larger in volume and frequency than the command and control messages.
 
@@ -25,7 +39,7 @@ Main advantages include:
 Main drawbacks include:
 * Approach is limited to using a router component that can be run embedded in a Java process. Potential candidates include ActiveMQ, ActiveMQ Artemis, Qpid Java.
 
-# Connection via dedicated Router
+## Connection via dedicated Router
 
 In this option clients connect to a dedicated AMQP 1.0 router component which is responsible for managing the connections. Hono also connects to this router component as an AMQP client. The router component forwards API messages from clients to Hono which provides the implementation of the API. Hono leverages existing MOM infrastructure for implementing the northbound telemetry data channel and the southbound command & control endpoints representing the devices.
 
@@ -34,7 +48,7 @@ In this option clients connect to a dedicated AMQP 1.0 router component which is
 Main drawbacks include:
 * Less control over connection establishment and authorization. This may require the usage of a separate AMQP session for exchanging *flow control* messages in order to explicitly trigger the dynamic creation of client specific resources.
 
-# Connection via Message Broker
+## Connection via Message Broker
 
 This option is similar to the *Connection via dedicated Router* option with the main difference being that the routing of incoming messages from clients is not done by a dedicated (separate) router component but instead by the same (AMQP 1.0 based) MOM infrastructure that is used for implementing the northbound telemetry data channel and the southbound command & control endpoints representing the devices. Hono's main responsibility in this case is implementing the API.
 
@@ -42,13 +56,3 @@ This option is similar to the *Connection via dedicated Router* option with the 
 
 Main drawbacks include:
 * Requires usage of a MOM that supports AMQP 1.0 natively.
-
-# Hybrid Connection Model
-
-This option is a hybrid between *Connection via dedicated Router* and *Direct Connection* and thus shares their respective advantages and drawbacks.
-
-**NOTE** This is the model currently preferred by us.
-
-![Hybrid connection model](topology/hybrid/Hybrid_Connection_Model.png)
-
-One of the main advantages of this approach compared with the *Direct Connection* approach is that uploaded telemetry messages are forwarded to consumers using *direct messaging* using a *Qpid Dispatch Router* instead of storing and forwarding the messages.
