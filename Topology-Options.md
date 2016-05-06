@@ -4,7 +4,7 @@ One of the main advantages of this approach is that uploaded telemetry messages 
 
 # Other topologies under consideration
 
-While currently Hono team leans towards using *Hybrid Connection Model* as THE supported topology for Hono, we also take the following topology alternatives into considerations. The following sections contain options for Hono's overall system topologies. The options mainly differ in the approach taken for connecting clients to Hono and how existing MOM infrastructure is used.
+We also take the following topology alternatives into considerations. The following sections contain options for Hono's overall system topologies. The options mainly differ in the approach taken for connecting clients to Hono and how existing MOM infrastructure is used.
 
 ## Direct Connection
 
