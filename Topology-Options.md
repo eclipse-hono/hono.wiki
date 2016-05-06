@@ -1,18 +1,10 @@
-The following sections contain options for Hono's overall system topologies. The options mainly differ in the approach taken for connecting clients to Hono and how existing MOM infrastructure is used.
-
-# Hybrid Connection Model
-
-This option is a hybrid between *Connection via dedicated Router* and *Direct Connection* and thus shares their respective advantages and drawbacks.
-
-This is the model currently preferred by us.
-
 ![Hybrid connection model](topology/hybrid/Hybrid_Connection_Model.png)
 
-One of the main advantages of this approach compared with the *Direct Connection* approach is that uploaded telemetry messages are forwarded to consumers using *direct messaging* using a *Qpid Dispatch Router* instead of storing and forwarding the messages.
+One of the main advantages of this approach is that uploaded telemetry messages are forwarded to consumers using *direct messaging* using a *Qpid Dispatch Router* instead of storing and forwarding the messages.
 
 # Other topologies under consideration
 
-While currently Hono team leans towards using *Hybrid Connection Model* as THE supported topology for Hono, we also take the following topology alternatives into considerations: 
+While currently Hono team leans towards using *Hybrid Connection Model* as THE supported topology for Hono, we also take the following topology alternatives into considerations. The following sections contain options for Hono's overall system topologies. The options mainly differ in the approach taken for connecting clients to Hono and how existing MOM infrastructure is used.
 
 ## Direct Connection
 
