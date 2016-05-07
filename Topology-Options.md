@@ -1,6 +1,11 @@
+The diagram below illustrates the system topology approach we are taking for Hono.
+
 ![Hybrid connection model](topology/hybrid/Hybrid_Connection_Model.png)
 
-One of the main advantages of this approach is that uploaded telemetry messages are forwarded to consumers using *direct messaging* using a *Qpid Dispatch Router* instead of storing and forwarding the messages.
+Protocol adapters connect to a telemetry endpoint node in order to upload telemetry data while consumers of the data (e.g. Business Applications) connect to a Dispatch Router node for retrieving the data.
+We have deliberately chosen an asymmetric approach for several reasons:
+* We want to take advantage of Apache Qpid's Dispatch Router's flexible message routing capabilities. This allows a user to route telemetry messages directly to consumers as well as using a brokered approach where all telemetry messages are forwarded to a message broker instead, e.g. in order to provide for store and forward semantics.
+* Using a dedicated endpoint component allows for implementing flexible authorization policies independent from a particular message broker.
 
 # Other topologies under consideration
 
