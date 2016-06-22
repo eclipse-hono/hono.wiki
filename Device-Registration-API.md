@@ -9,7 +9,8 @@ The Device Registration API is defined by means of AMQP 1.0 message exchanges, i
 
 # Operations
 
-The following operations can be used by *Protocol Adapters* to register devices.
+The following operations can be used by clients to register devices. in real world scenarios the provisioning of devices will most likely be an orchestrated process spanning multiple components of which Hono will only be one.
+Conducting and orchestrating the overall provisioning process is not in scope of Hono. However, Hono's device registration API can easily be used as part of such an overall provisioning process.
 
 ## Register/Deregister device
 
@@ -49,9 +50,9 @@ AMQP message delivery states are used as follows:
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
 | *tenant_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the tenant to which the device belongs to. |
 | *status* | yes | *application-properties* | *int* | MUST contain the status code indicating the result of the operation. |
-| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming message with the response message containing result of execution. |
+| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the ID of the request message that this message contains the result of execution for. |
 
-Dependent on the status code the message body is empty (success) or contains a detailed description of the error that occurred (error format tbd.).
+Depending on the status code the message body is either empty (*success*) or contains a detailed description of the error that occurred (**error format tbd.**).
 
 ## Retrieve information about a registered device
 
