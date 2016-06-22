@@ -17,7 +17,7 @@ Both *Devices* as well as *Protocol Adapters* will be referred to as *clients* i
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant-id}` where `tenant-id` is the ID of the tenant that the client wants to upload telemetry data for. Each message sent via the link MUST have an address matching the link's target address. 
+2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant_id}` where `tenant_id` is the ID of the tenant that the client wants to upload telemetry data for. 
 
 The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
 
@@ -53,8 +53,8 @@ The following table provides an overview of the properties a client needs to set
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
-| *to* | yes | *properties* | UTF-8 *string* | MUST be set to `telemetry/${tenant-id}/${device-id}` with `device-id` being the ID of the device the data in the payload has been reported by and `tenant-id` being the ID of the tenant that the device belongs to. The `tenant-id` MUST match the value of the `tenant-id` used in the target address during link establishment, otherwise Hono terminates the link with the client. |
 | *content-type* | yes | *properties* | *symbol* | SHOULD be set to *application/octet-stream* if the message payload is to be considered *opaque* binary data. In most cases though, the client should be able to set a more specific content type indicating the type and characteristics of the data contained in the payload, e.g. `text/plan; charset="utf-8"` for a text message or `application/json` etc. |
+| *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
 
 The body of the message MUST consist of a single AMQP *Data* section containing the telemetry data. The format and encoding of the data MUST be indicated by the *content-type* and (optional) *content-encoding* properties of the message.
 
@@ -75,7 +75,7 @@ Hono supports multiple non-competing *Business Application* consumers of telemet
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenantId}` where `tenantId` represents the ID of the tenant the client wants to retrieve telemetry data for.
+2. Client has established an AMQP link in role *receiver* with Hono using source address `telemetry/${tenant_id}` where `tenant_id` represents the ID of the tenant the client wants to retrieve telemetry data for.
 
 Hono supports *AT MOST ONCE* delivery of messages only. A client therefore MUST use `settled` for the `snd-settle-mode` and `first` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in the termination of the link.
 

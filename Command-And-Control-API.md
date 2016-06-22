@@ -20,7 +20,7 @@ The following operations can be used by *Devices* and/or *Protocol Adapters* to 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *receiver* with Hono using target address `control/${tenantId}/${deviceId}`. Where `${deviceId}` is the ID of the device to receive control messages for and `${tenantId}` is the ID of the tenant the device belongs to.
+2. Client has established an AMQP link in role *receiver* with Hono using target address `control/${tenant_id}/${device_id}`. Where `${device_id}` is the ID of the device to receive control messages for and `${tenant_id}` is the ID of the tenant the device belongs to.
 
 **Message Flow**
 
@@ -33,8 +33,8 @@ The following table provides an overview of the properties a client needs to set
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *message-id* | yes | *properties* | UTF-8 *string* | MUST contain the message ID used to match incoming control message with the response message containing result of execution. |
-| *device-id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
-| *tenant-id* | yes | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
+| *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device the data in the payload has been reported by. |
+| *tenant_id* | yes | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
 | *command* | no | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by a device. |
 |*ttl* | no | *properties* | *int* | Indicates the timeout value (in miliseconds) indicating when server can assume that command has not been executed because of the lack of the response from the client. Default timeout is *60000* (1 minute). |
 |*durable* | no | *application-properties* | *boolean* | Indicates if the message should be persisted (*store and forward*) by the underlying message transport middleware. By default command&control messages are durable.  |
@@ -50,7 +50,7 @@ After execution of a control message on a device, device MUST sent a response me
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `control-reply/deviceId`. Where `deviceId` is an ID of the
+2. Client has established an AMQP link in role *sender* with Hono using target address `control-reply/device_id`. Where `device_id` is an ID of the
 device to receive the control message.
 
 **Message Flow**
@@ -78,7 +78,7 @@ The format and encoding of the data MUST be indicated by the *content-type* and 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `control/${tenantId}/${deviceId}` where `${deviceId}` is the ID of the device the message should be sent to and `${tenantId}` is the ID of the tenant the device belongs to.
+2. Client has established an AMQP link in role *sender* with Hono using target address `control/${tenant_id}/${device_id}` where `${device_id}` is the ID of the device the message should be sent to and `${tenant_id}` is the ID of the tenant the device belongs to.
 
 **Message Flow**
 
