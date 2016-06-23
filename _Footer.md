@@ -1,1 +1,3 @@
-[[https://github.com/eclipse/hono/blob/master/logo/PNG-72dpi/HONO-Logo_Bild-Wort_quer-w-310x120px.png|alt=logo]]
+Found a bug? Have an idea how to improve this page? **Great!**
+
+See [Contribution Guide](https://github.com/eclipse/hono/blob/master/CONTRIBUTING.md) for details on how to get your change included...
