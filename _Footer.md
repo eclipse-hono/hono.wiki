@@ -1,0 +1,1 @@
+[[https://github.com/eclipse/hono/blob/master/logo/PNG-72dpi/HONO-Logo_Bild-Wort_quer-w-310x120px.png|alt=logo]]
