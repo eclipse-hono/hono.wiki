@@ -18,7 +18,7 @@ Conducting and orchestrating the overall provisioning process is not in scope of
 
 1. Client has established an AMQP connection with Hono.
 2. Client has established an AMQP link in role *sender* with Hono using target address `registration/${tenant_id}`.
-3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${uuid}`
+3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${reply-id}` (where *reply-id* can be any random id).
 
 **Message Flow**
 
@@ -31,6 +31,8 @@ The following table provides an overview of the properties a client needs to set
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *message-id* | yes | *properties* | UTF-8 *string* | MUST contain the message ID used to match incoming message with the response message containing result of execution. |
+| *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address where replies are sent to. |
+| *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate the response to the original request. If the *correlation-id* is set it is used as the *correlation-id* property in the response otherwise the *message-id* is used. | 
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
 | *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register` or `deregister`). |
 
@@ -47,10 +49,10 @@ AMQP message delivery states are used as follows:
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
+| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the *message-id* (or the *correlation-id*, if specified) of the request message that this message contains the result of execution for. |
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
 | *tenant_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the tenant to which the device belongs to. |
 | *status* | yes | *application-properties* | *int* | MUST contain the status code indicating the result of the operation. See below for possible return values.|
-| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the message ID of the request message that this message contains the result of execution for. |
 
 Depending on the status code the message body is either empty (*success*) or contains a detailed description of the error that occurred (**error format tbd.**).
 
@@ -60,7 +62,7 @@ Depending on the status code the message body is either empty (*success*) or con
 
 1. Client has established an AMQP connection with Hono.
 2. Client has established an AMQP link in role *sender* with Hono using target address `registration/${tenant_id}`.
-3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${uuid}`
+3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${reply-id}` (where *reply-id* can be any random id).
 
 **Message Flow**
 
@@ -73,6 +75,8 @@ The following table provides an overview of the properties a client needs to set
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *message-id* | yes | *properties* | UTF-8 *string* | MUST contain the message ID used to match incoming message with the response message containing result of execution. |
+| *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address where replies are sent to. |
+| *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate the response to the original request. If the *correlation-id* is set it is used as the *correlation-id* property in the response otherwise the *message-id* is used. |
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device to be queried. |
 | *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action `get`. |
 
@@ -84,9 +88,9 @@ Valid values for the `action` property and return values are:
 
 | Value | Description | Result status | 
 | --- | :--- | :--- |
-| *get* | Retrieves the device with the given `device-id`. | Device exists: *200*, Device not found: *404* |
-| *register* | Registers a device with the given `device-id`. | Device registered: *200*, Device already exists: *409* | 
-| *deregister* | Deregisters a device with the given `device-id`. | Device deregistered. *200*, Device not found: *404* |
+| *get* | Retrieves the device with the given `device_id`. | Device exists: *200*, Device not found: *404* |
+| *register* | Registers a device with the given `device_id`. | Device registered: *200*, Device already exists: *409* | 
+| *deregister* | Deregisters a device with the given `device_id`. | Device deregistered. *200*, Device not found: *404* |
 
 AMQP message delivery states are used as follows:
 
@@ -101,9 +105,9 @@ The client receives a response with status *200* (success) if the device with th
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
+| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the *message-id* (or the *correlation-id*, if specified) of the request message that this message contains the result of execution for. | 
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
 | *tenant_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the tenant to which the device belongs to. |
-| *status* | yes | *properties* | *int* | MUST contain the status code indicating the result of the operation. *200* for success i.e. the device is registered, *404* for failure i.e was not found or the user has no permission to see it. |
-| *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming message with the response message containing result of execution. |
+| *status* | yes | *application-properties* | *int* | MUST contain the status code indicating the result of the operation. *200* for success i.e. the device is registered, *404* for failure i.e was not found or the user has no permission to see it. |
 
 The message body is empty.
