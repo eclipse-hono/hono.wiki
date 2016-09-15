@@ -89,8 +89,8 @@ Valid values for the `action` property and return values are:
 | Value | Description | Result status | 
 | --- | :--- | :--- |
 | *get* | Retrieves the device with the given `device_id`. | Device exists: *200*, Device not found: *404* |
-| *register* | Registers a device with the given `device_id`. | Device registered: *200*, Device already exists: *409* | 
-| *deregister* | Deregisters a device with the given `device_id`. | Device deregistered. *200*, Device not found: *404* |
+| *register* | Registers a device with the given `device_id`. | Device registered: *201*, Device already exists: *409* | 
+| *deregister* | Deregisters a device with the given `device_id`. | Device deregistered. *204*, Device not found: *404* |
 
 AMQP message delivery states are used as follows:
 
