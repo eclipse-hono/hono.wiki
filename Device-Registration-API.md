@@ -17,8 +17,8 @@ Conducting and orchestrating the overall provisioning process is not in scope of
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `registration/${tenant_id}`.
-3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${reply-id}` (where *reply-id* can be any random id).
+2. Client has established an AMQP link in role *sender* with Hono using target address `registration/${tenant_id}`. This link is used by the client to send registration commands to Hono.
+3. Client has established an AMQP link in role *receiver* with Hono using source address `registration/${tenant_id}/${reply-id}` where *reply-id* may be any arbitrary string chosen by the client. This link is used by the client to receive responses to the sent registration commands (this link's source address is referred to as the *reply-to address* for the commands).
 
 **Message Flow**
 
@@ -34,9 +34,9 @@ The following table provides an overview of the properties a client needs to set
 | *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address where replies are sent to. |
 | *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate the response to the original request. If the *correlation-id* is set it is used as the *correlation-id* property in the response otherwise the *message-id* is used. | 
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
-| *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register` or `deregister`). |
+| *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register`, `deregister` or `get`). |
 
-The body of the message is empty.
+The body of the message SHOULD be empty and will be ignored by Hono if it is not.
 
 AMQP message delivery states are used as follows:
 
