@@ -31,8 +31,8 @@ The following table provides an overview of the properties a client needs to set
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *message-id* | yes | *properties* | UTF-8 *string* | MUST contain the message ID used to match incoming message with the response message containing result of execution. |
-| *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address where replies are sent to. |
-| *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate the response to the original request. If the *correlation-id* is set it is used as the *correlation-id* property in the response otherwise the *message-id* is used. | 
+| *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address that the client expects replies being sent to. This address MUST be the same as the source address used for establishing the client's receive link (see preconditions). |
+| *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate a response message to the original request. If set, it is used as the *correlation-id* property in the response, otherwise the value of the *message-id* property is used. | 
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
 | *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register`, `deregister` or `get`). |
 
