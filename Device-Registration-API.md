@@ -24,7 +24,7 @@ Conducting and orchestrating the overall provisioning process is not in scope of
 
 *TODO* add sequence diagram
 
-**Message Format**
+**Request Message Format**
 
 The following table provides an overview of the properties a client needs to set on an *Device Registration* message.
 
@@ -34,7 +34,7 @@ The following table provides an overview of the properties a client needs to set
 | *reply-to* | yes | *properties* | UTF-8 *string* | MUST contain the address that the client expects replies being sent to. This address MUST be the same as the source address used for establishing the client's receive link (see preconditions). |
 | *correlation-id* | no | *properties* |  UTF-8 *string* | MAY contain an ID used to correlate a response message to the original request. If set, it is used as the *correlation-id* property in the response, otherwise the value of the *message-id* property is used. | 
 | *device_id* | yes | *application-properties* | UTF-8 *string* | MUST contain the ID of the device. |
-| *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register`, `deregister` or `get`). |
+| *action* | yes | *application-properties* | UTF-8 *string* | MUST contain the action that should be executed (`register` or `deregister`). |
 
 The body of the message SHOULD be empty and will be ignored by Hono if it is not.
 
@@ -45,7 +45,7 @@ AMQP message delivery states are used as follows:
 | *ACCEPTED*     | Indicates that Hono has successfully received and accepted the message for processing. |
 | *REJECTED*     | Indicates that Hono has received the message but was not able to process it. The *error* field contains information regarding the reason why. Clients should not try to re-send the message using the same message properties in this case. |
  
-**Response**
+**Response Message Format**
 
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
@@ -68,7 +68,7 @@ Depending on the status code the message body is either empty (*success*) or con
 
 *TODO* add sequence diagram
 
-**Message Format**
+**Request Message Format**
 
 The following table provides an overview of the properties a client needs to set on a message to retrieve a registered device.
 
@@ -99,7 +99,7 @@ AMQP message delivery states are used as follows:
 | *ACCEPTED*     | Indicates that Hono has successfully received and has accepted the message for processing. |
 | *REJECTED*     | Indicates that Hono has received the message but was not able to process it. The *error* field contains information regarding the reason why. Clients should not try to re-send the message using the same message properties in this case. |
  
-**Response**
+**Response Message Format**
 
 The client receives a response with status *200* (success) if the device with the given device_id is registered or *404* (not found) if the `device_id` is unknown to Hono.
 
