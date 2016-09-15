@@ -18,6 +18,7 @@ Both *Devices* as well as *Protocol Adapters* will be referred to as *clients* i
 
 1. Client has established an AMQP connection with Hono.
 2. Client has established an AMQP link in role *sender* with Hono using target address `telemetry/${tenant_id}` where `tenant_id` is the ID of the tenant that the client wants to upload telemetry data for. 
+3. The device for which the client wants to upload telemetry data has been registered (see [Device Registration API](../Device-Registration-API)).
 
 The client indicates its preferred message delivery mode by means of the `snd-settle-mode` and `rcv-settle-mode` fields of its `attach` frame during link establishment. Hono will receive messages using a delivery mode according to the following table:
 
