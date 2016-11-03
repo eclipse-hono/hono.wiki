@@ -51,6 +51,7 @@ Hono supports multiple non-competing *Business Application* consumers of event m
 2. Client has established an AMQP link in role *receiver* with Hono using source address `event/${tenant_id}` where `tenant_id` represents the ID of the tenant the client wants to retrieve event messages for.
 
 Hono supports *AT LEAST ONCE* delivery of *Event* messages only. A client therefore MUST use `unsettled` for the `snd-settle-mode` and `second` for the `rcv-settle-mode` fields of its `attach` frame during link establishment. All other combinations are not supported by Hono and result in the termination of the link.
+
 **Message Flow**
 
 See [*Telemetry API*](Telemetry-API) for a description of the message flow.
