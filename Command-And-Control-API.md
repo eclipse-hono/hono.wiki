@@ -37,21 +37,21 @@ The following table provides an overview of the properties a client needs to set
 | *tenant_id* | yes | *application-properties* | UTF-8 *string* | MAY be set by the client to indicate which tenant the the device belongs to. |
 | *command* | no | *application-properties* | UTF-8 *string* | MUST contain the command to be executed by a device. |
 |*ttl* | no | *properties* | *int* | Indicates the timeout value (in miliseconds) indicating when server can assume that command has not been executed because of the lack of the response from the client. Default timeout is *60000* (1 minute). |
-|*durable* | no | *application-properties* | *boolean* | Indicates if the message should be persisted (*store and forward*) by the underlying message transport middleware. By default command&control messages are durable.  |
+|*durable* | no | *properties* | *boolean* | Indicates if the message should be persisted (*store and forward*) by the underlying message transport middleware. By default command&control messages are durable.  |
 
 If a control message requires additional data to be properly executed (like command parameters), the body of the message MUST consist of a single AMQP *Data* section containing a control 
 message data. The format and encoding of the data is indicated by the *command*. It is up to the device to interpret the incoming body by taking `command` into 
-a consideration.
+consideration.
 
 ## Sending back control message execution result
 
-After execution of a control message on a device, device MUST sent a response message indicating a status of that execution.
+After execution of a control message on a device, device MUST send a response message indicating a status of that execution.
 
 **Preconditions**
 
 1. Client has established an AMQP connection with Hono.
-2. Client has established an AMQP link in role *sender* with Hono using target address `control-reply/device_id`. Where `device_id` is an ID of the
-device to receive the control message.
+2. Client has established an AMQP link in role *sender* with Hono using target address `control-reply/${tenant_id}/{$device_id}`. Where `${device_id}` is an ID of the
+device that received the control message and `${tenant_id}` is the ID of the tenant the device belongs to.
 
 **Message Flow**
 
@@ -61,11 +61,21 @@ device to receive the control message.
 
 The following table provides an overview of the properties a client needs to set on a *Control* message.
 
-
 | Name | Mandatory | Location | Type | Description |
 | :--- | :-------: | :------- | :-------- | :---------- |
 | *correlation-id* | yes | *properties* | UTF-8 *string* | MUST contain the correlation ID used to match incoming control message with the response message containing result of execution. |
-| *status* | yes | *application-properties* | UTF-8 *string* | MUST indicates the status of the execution. `0` for success. `1` for failure. |
+| *status* | yes | *application-properties* | *integer* | MUST indicates the status of the execution. See table below for possible values. |
+
+The status property must contain a valid HTTP status code:
+
+| Code | Description |
+| :--- | :---------- |
+| *200* | The command was successfully processed and the response message contains a result. |
+| *202* | The command was accepted and will be processed. A response will be sent once the command is processed. |
+| *204* | The command was successfully processed with an empty result. |
+| *400* | The command could not be processed due to a malformed message. |
+
+For status codes indicating an error (codes in the `400 - 499` range) the message body MAY contain a detailed description of the error that occurred.
 
 If a control message response contains some additional diagnostic information, the body of the message MUST consist of a single AMQP *Data* section containing a control 
 message data. The body must be a descriptive message indicating what happened during the control message execution. It is primarily used for monitoring and debugging purposes.
